@@ -15,7 +15,7 @@ export default function SegmentedBar({
 
   return (
     <div className="space-y-1.5">
-      <div className="flex items-center justify-between text-xs font-mono">
+      <div className="flex items-center justify-between text-xs sm:text-sm font-mono">
         <span className="font-semibold tracking-wider text-[var(--text-main)]">{label}</span>
         {showValue && (
           <span className="text-[var(--text-muted)] font-semibold">

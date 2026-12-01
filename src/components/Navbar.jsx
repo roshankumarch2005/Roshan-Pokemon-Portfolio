@@ -29,24 +29,24 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-[var(--border-ink)] bg-[var(--bg-surface)]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
         {/* Hardware console badge */}
         <button
           type="button"
           onClick={() => scrollTo('hero')}
           className="flex items-center gap-2.5 text-left group cursor-pointer"
         >
-          <CaptureCapsuleIcon size={28} accent={activeStarter?.color || 'var(--crimson)'} />
+          <CaptureCapsuleIcon size={30} accent={activeStarter?.color || 'var(--crimson)'} />
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-pixel text-xs sm:text-sm tracking-tight text-[var(--text-main)]">
+              <span className="font-pixel text-sm sm:text-base tracking-tight text-[var(--text-main)]">
                 ROSHAN-OS
               </span>
-              <span className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-bold bg-[var(--crimson)] text-white rounded-[2px]">
+              <span className="hidden sm:inline-block px-1.5 py-0.5 text-xs font-mono font-bold bg-[var(--crimson)] text-white rounded-[2px]">
                 v2.7
               </span>
             </div>
-            <p className="text-[10px] font-mono text-[var(--text-muted)] tracking-wider hidden sm:block">
+            <p className="text-xs font-mono text-[var(--text-muted)] tracking-wider hidden sm:block">
               ID: EE23B009 // IIT TIRUPATI
             </p>
           </div>
@@ -61,7 +61,7 @@ export default function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => scrollTo(item.id)}
-                className={`relative px-3 py-1.5 font-mono text-xs font-semibold tracking-wide rounded-[2px] cursor-pointer transition-colors ${
+                className={`relative px-3.5 py-1.5 font-mono text-xs sm:text-sm font-semibold tracking-wide rounded-[2px] cursor-pointer transition-colors ${
                   active ? 'text-white' : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
                 }`}
               >
@@ -87,9 +87,9 @@ export default function Navbar({
               onToggleTheme();
             }}
             title={theme === 'dark' ? 'Switch to Field Manual Paper Mode' : 'Switch to Night Console Mode'}
-            className="dex-btn px-2.5 py-1.5 bg-[var(--bg-card)] text-[var(--text-main)] font-mono text-xs font-semibold flex items-center gap-1.5 cursor-pointer"
+            className="dex-btn px-3 py-2 bg-[var(--bg-card)] text-[var(--text-main)] font-mono text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer"
           >
-            {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
+            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             <span className="hidden sm:inline">{theme === 'dark' ? 'PAPER' : 'DARK'}</span>
           </button>
 
@@ -97,20 +97,20 @@ export default function Navbar({
             type="button"
             onClick={onToggleSfx}
             title="Toggle retro synth sound effects"
-            className={`dex-btn px-2.5 py-1.5 font-mono text-xs font-semibold flex items-center gap-1.5 cursor-pointer ${
+            className={`dex-btn px-3 py-2 font-mono text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer ${
               sfxEnabled
                 ? 'bg-[var(--emerald)] text-white'
                 : 'bg-[var(--bg-card)] text-[var(--text-muted)]'
             }`}
           >
-            {sfxEnabled ? <Volume2 size={14} /> : <VolumeX size={14} />}
+            {sfxEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
             <span className="hidden sm:inline">{sfxEnabled ? 'SFX ON' : 'SFX OFF'}</span>
           </button>
         </div>
       </div>
 
       {/* Compact mobile jump strip */}
-      <div className="flex md:hidden items-center justify-around border-t border-[var(--border-ink)] bg-[var(--bg-inset)] py-1.5 px-2">
+      <div className="flex md:hidden items-center justify-around border-t border-[var(--border-ink)] bg-[var(--bg-inset)] py-2 px-2">
         {NAV_ITEMS.map((item) => {
           const active = activeSection === item.id;
           return (
@@ -118,7 +118,7 @@ export default function Navbar({
               key={item.id}
               type="button"
               onClick={() => scrollTo(item.id)}
-              className={`px-2 py-1 text-[10px] font-mono font-bold rounded-[2px] ${
+              className={`px-2 py-1 text-xs font-mono font-bold rounded-[2px] ${
                 active ? 'bg-[var(--crimson)] text-white' : 'text-[var(--text-muted)]'
               }`}
             >

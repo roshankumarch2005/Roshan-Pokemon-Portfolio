@@ -53,7 +53,7 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
 
   return (
     <section id="hero" className="pt-8 pb-14 sm:pt-12 sm:pb-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Mission Brief + Companion Selector + RPG Dialogue */}
         <Motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -62,38 +62,38 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
           className="lg:col-span-7 space-y-6"
         >
           {/* Status Strip */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-2 px-2.5 py-1 bg-[var(--crimson)] text-white font-mono text-xs font-bold rounded-[2px] border border-[var(--border-strong)]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--crimson)] text-white font-mono text-xs sm:text-sm font-bold rounded-[2px] border border-[var(--border-strong)]">
               <span className="w-2 h-2 bg-white inline-block" />
               ONLINE // FIELD LOG ACTIVE
             </span>
-            <span className="px-2.5 py-1 bg-[var(--bg-card)] border border-[var(--border-ink)] font-mono text-xs font-semibold text-[var(--text-muted)] rounded-[2px]">
+            <span className="px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border-ink)] font-mono text-xs sm:text-sm font-semibold text-[var(--text-muted)] rounded-[2px]">
               {TRAINER_PROFILE.rank}
             </span>
-            <span className="px-2.5 py-1 bg-[var(--bg-card)] border border-[var(--border-ink)] font-mono text-xs font-semibold text-[var(--gold)] rounded-[2px]">
+            <span className="px-3 py-1.5 bg-[var(--bg-card)] border border-[var(--border-ink)] font-mono text-xs sm:text-sm font-semibold text-[var(--gold)] rounded-[2px]">
               JEE TOP 1%
             </span>
           </div>
 
           {/* Crisp Geometric Display Heading (Zero Gradients) */}
-          <div className="space-y-3">
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-[var(--text-main)]">
+          <div className="space-y-3.5">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.06] text-[var(--text-main)]">
               ROSHAN KUMAR
               <span className="block text-[var(--crimson)]">CHELLAGONDA</span>
             </h1>
-            <p className="text-base sm:text-lg text-[var(--text-muted)] max-w-2xl leading-relaxed">
+            <p className="text-base sm:text-xl text-[var(--text-muted)] max-w-2xl leading-relaxed">
               {TRAINER_PROFILE.summary}
             </p>
           </div>
 
           {/* Interactive RPG Dialogue Window */}
           <div className="p-4 sm:p-5 bg-[var(--bg-dialogue)] text-[var(--text-dialogue)] border-2 border-[var(--border-strong)] shadow-[4px_4px_0px_var(--shadow-solid)] rounded-[2px] space-y-3">
-            <div className="flex items-center justify-between border-b border-current/20 pb-2">
-              <span className="font-pixel text-[11px] tracking-wide flex items-center gap-2">
-                <Sparkles size={13} />
+            <div className="flex items-center justify-between border-b border-current/20 pb-2 gap-2">
+              <span className="font-pixel text-xs sm:text-sm tracking-wide flex items-center gap-2">
+                <Sparkles size={15} />
                 COMPANION BRIEF // {activeStarter.name}
               </span>
-              <span className="font-mono text-[11px] font-bold opacity-80">
+              <span className="font-mono text-xs sm:text-sm font-bold opacity-85">
                 {activeStarter.statLine}
               </span>
             </div>
@@ -104,7 +104,7 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 8 }}
                 transition={{ duration: 0.2 }}
-                className="font-mono text-xs sm:text-sm leading-relaxed font-medium"
+                className="font-mono text-sm sm:text-base leading-relaxed font-medium"
               >
                 {activeStarter.quote}
               </Motion.p>
@@ -113,11 +113,11 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
 
           {/* Choose Active Starter Companion Deck */}
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs font-bold tracking-wider text-[var(--text-muted)]">
-                SELECT ACTIVE FIELD COMPANION (UPDATES DECK TELEMETRY)
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-xs sm:text-sm font-bold tracking-wider text-[var(--text-muted)]">
+                SELECT ACTIVE FIELD COMPANION
               </span>
-              <span className="font-pixel text-[10px] text-[var(--text-muted)]">3 UNITS READY</span>
+              <span className="font-pixel text-xs text-[var(--text-muted)]">3 UNITS READY</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {STARTER_COMPANIONS.map((starter) => {
@@ -130,10 +130,10 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
                       playConfirm(sfxEnabled);
                       onSelectStarter(starter);
                     }}
-                    className={`dex-btn p-3 text-left flex items-center gap-3 cursor-pointer ${
+                    className={`dex-btn p-3.5 text-left flex items-center gap-3 cursor-pointer ${
                       selected
                         ? 'bg-[var(--bg-card)] border-2'
-                        : 'bg-[var(--bg-surface)] opacity-80 hover:opacity-100'
+                        : 'bg-[var(--bg-surface)] opacity-85 hover:opacity-100'
                     }`}
                     style={{
                       borderColor: selected ? starter.color : 'var(--border-ink)',
@@ -143,21 +143,21 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
                       className="p-1.5 border border-[var(--border-strong)] rounded-[2px] shrink-0"
                       style={{ backgroundColor: starter.accentBg }}
                     >
-                      <StarterSprite id={starter.id} size={42} />
+                      <StarterSprite id={starter.id} size={44} />
                     </div>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="font-pixel text-xs text-[var(--text-main)] truncate">
+                        <span className="font-pixel text-xs sm:text-sm text-[var(--text-main)] truncate">
                           {starter.name}
                         </span>
                         {selected && (
                           <span
-                            className="w-2 h-2 inline-block shrink-0"
+                            className="w-2.5 h-2.5 inline-block shrink-0"
                             style={{ backgroundColor: starter.color }}
                           />
                         )}
                       </div>
-                      <p className="font-mono text-[10px] font-bold text-[var(--text-muted)] truncate">
+                      <p className="font-mono text-xs font-bold text-[var(--text-muted)] truncate mt-0.5">
                         {starter.type}
                       </p>
                     </div>
@@ -172,17 +172,17 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
             <button
               type="button"
               onClick={() => jumpTo('dex')}
-              className="dex-btn px-5 py-3 bg-[var(--crimson)] hover:bg-[var(--crimson-hover)] text-white font-mono text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"
+              className="dex-btn px-5 py-3 bg-[var(--crimson)] hover:bg-[var(--crimson-hover)] text-white font-mono text-sm sm:text-base font-bold flex items-center gap-2 cursor-pointer"
             >
               OPEN PROJECT FIELD-DEX
-              <ArrowDownRight size={16} />
+              <ArrowDownRight size={17} />
             </button>
             <button
               type="button"
               onClick={() => jumpTo('arena')}
-              className="dex-btn px-4 py-3 bg-[var(--bg-card)] text-[var(--text-main)] font-mono text-xs sm:text-sm font-bold flex items-center gap-2 cursor-pointer"
+              className="dex-btn px-4 py-3 bg-[var(--bg-card)] text-[var(--text-main)] font-mono text-sm sm:text-base font-bold flex items-center gap-2 cursor-pointer"
             >
-              <Terminal size={15} />
+              <Terminal size={16} />
               BATTLE & TERMINAL
             </button>
             <a
@@ -190,9 +190,9 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
               target="_blank"
               rel="noreferrer"
               onClick={() => playBlip(sfxEnabled)}
-              className="dex-btn px-4 py-3 bg-[var(--bg-surface)] text-[var(--text-main)] font-mono text-xs sm:text-sm font-bold flex items-center gap-2"
+              className="dex-btn px-4 py-3 bg-[var(--bg-surface)] text-[var(--text-main)] font-mono text-sm sm:text-base font-bold flex items-center gap-2"
             >
-              <Github size={15} />
+              <Github size={16} />
               GITHUB
             </a>
           </div>
@@ -211,7 +211,7 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-            className="dex-frame p-4 relative overflow-hidden"
+            className="dex-frame p-4 sm:p-5 relative overflow-hidden"
           >
             {/* Subtle geometric SVG diagonal hatch pattern (zero CSS gradient!) */}
             <svg
@@ -227,15 +227,15 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
             </svg>
 
             {/* Card Top Hardware Strip */}
-            <div className="relative z-10 flex items-center justify-between border-b-2 border-[var(--border-ink)] pb-3 mb-3">
+            <div className="relative z-10 flex items-center justify-between border-b-2 border-[var(--border-ink)] pb-3 mb-3 gap-2">
               <div className="flex items-center gap-2">
-                <CaptureCapsuleIcon size={20} accent={activeStarter.color} />
-                <span className="font-pixel text-xs text-[var(--text-main)]">
+                <CaptureCapsuleIcon size={22} accent={activeStarter.color} />
+                <span className="font-pixel text-xs sm:text-sm text-[var(--text-main)]">
                   LICENCE #{TRAINER_PROFILE.id}
                 </span>
               </div>
               <span
-                className="px-2 py-0.5 font-mono text-[10px] font-bold text-white rounded-[2px]"
+                className="px-2.5 py-1 font-mono text-xs font-bold text-white rounded-[2px]"
                 style={{ backgroundColor: activeStarter.color }}
               >
                 LV.22 ENGINEER
@@ -254,7 +254,7 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
                       playBlip(sfxEnabled);
                       setPortraitMode(mode.id);
                     }}
-                    className={`py-1.5 font-mono text-[10px] sm:text-[11px] font-bold rounded-[2px] cursor-pointer transition-colors ${
+                    className={`py-2 font-mono text-xs font-bold rounded-[2px] cursor-pointer transition-colors ${
                       isSelected
                         ? 'bg-[var(--crimson)] text-white'
                         : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
@@ -284,24 +284,24 @@ export default function TrainerHero({ activeStarter, onSelectStarter, sfxEnabled
               </AnimatePresence>
 
               {/* Corner Telemetry Stamp */}
-              <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-2">
-                <span className="px-2 py-1 bg-[var(--bg-shell)]/90 border border-[var(--border-ink)] font-mono text-[10px] font-bold text-[var(--text-main)] rounded-[2px]">
+              <div className="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+                <span className="px-2.5 py-1 bg-[var(--bg-shell)]/90 border border-[var(--border-ink)] font-mono text-xs font-bold text-[var(--text-main)] rounded-[2px]">
                   {currentPortrait.caption}
                 </span>
                 <div className="p-1.5 bg-[var(--bg-shell)]/95 border border-[var(--border-ink)] rounded-[2px]">
-                  <StarterSprite id={activeStarter.id} size={34} />
+                  <StarterSprite id={activeStarter.id} size={36} />
                 </div>
               </div>
             </div>
 
             {/* Card Bottom Metadata Grid */}
-            <div className="relative z-10 mt-3 grid grid-cols-2 gap-2 text-xs font-mono">
-              <div className="p-2 bg-[var(--bg-inset)] border border-[var(--border-ink)] rounded-[2px]">
-                <span className="block text-[10px] text-[var(--text-muted)]">DISCIPLINE</span>
+            <div className="relative z-10 mt-3 grid grid-cols-2 gap-2.5 text-sm font-mono">
+              <div className="p-2.5 bg-[var(--bg-inset)] border border-[var(--border-ink)] rounded-[2px]">
+                <span className="block text-xs text-[var(--text-muted)]">DISCIPLINE</span>
                 <span className="font-bold text-[var(--text-main)]">B.TECH EE · IITTP</span>
               </div>
-              <div className="p-2 bg-[var(--bg-inset)] border border-[var(--border-ink)] rounded-[2px]">
-                <span className="block text-[10px] text-[var(--text-muted)]">PRIMARY FOCUS</span>
+              <div className="p-2.5 bg-[var(--bg-inset)] border border-[var(--border-ink)] rounded-[2px]">
+                <span className="block text-xs text-[var(--text-muted)]">PRIMARY FOCUS</span>
                 <span className="font-bold text-[var(--text-main)] truncate block">
                   {activeStarter.type}
                 </span>

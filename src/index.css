@@ -45,9 +45,22 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
   font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
   background-color: var(--bg-shell);
   color: var(--text-main);
+}
+
+@media (min-width: 640px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 18px;
+  }
 }
 
 body {

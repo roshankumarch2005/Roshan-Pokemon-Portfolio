@@ -10,23 +10,23 @@ export default function GymJourney({ sfxEnabled }) {
 
   return (
     <section id="badges" className="py-14 border-t-2 border-[var(--border-ink)]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2">
-            <span className="px-2 py-0.5 bg-[var(--cobalt)] text-white font-pixel text-[10px] rounded-[2px]">
+            <span className="inline-block px-2.5 py-1 bg-[var(--cobalt)] text-white font-pixel text-xs rounded-[2px]">
               COLLECTOR CASE // 6 OF 6
             </span>
-            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-main)]">
               BADGES, INTERNSHIPS & HONORS
             </h2>
           </div>
-          <p className="font-mono text-xs text-[var(--text-muted)]">
+          <p className="font-mono text-xs sm:text-sm text-[var(--text-muted)]">
             CLICK ANY EMBLEM TO INSPECT VERIFIED RECORD
           </p>
         </div>
 
         {/* 6-Slot Collector Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
           {GYM_BADGES.map((badge) => {
             const isSelected = badge.id === activeBadge.id;
             return (
@@ -50,13 +50,13 @@ export default function GymJourney({ sfxEnabled }) {
                   animate={isSelected ? { y: -2, scale: 1.05 } : { y: 0, scale: 1 }}
                   transition={{ type: 'spring', stiffness: 380, damping: 24 }}
                 >
-                  <GymBadgeEmblem type={badge.emblemType} color={badge.color} size={46} />
+                  <GymBadgeEmblem type={badge.emblemType} color={badge.color} size={48} />
                 </Motion.div>
-                <div className="space-y-0.5">
-                  <p className="font-pixel text-[10px] text-[var(--text-main)] leading-snug">
+                <div className="space-y-1">
+                  <p className="font-pixel text-xs text-[var(--text-main)] leading-snug">
                     {badge.badgeName}
                   </p>
-                  <p className="font-mono text-[10px] font-semibold text-[var(--text-muted)]">
+                  <p className="font-mono text-xs font-semibold text-[var(--text-muted)]">
                     {badge.period}
                   </p>
                 </div>
@@ -73,28 +73,28 @@ export default function GymJourney({ sfxEnabled }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.2 }}
-            className="dex-frame p-5 flex flex-col sm:flex-row items-start sm:items-center gap-5"
+            className="dex-frame p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5"
           >
             <div className="p-3 bg-[var(--bg-inset)] border-2 border-[var(--border-ink)] rounded-[2px] shrink-0">
-              <GymBadgeEmblem type={activeBadge.emblemType} color={activeBadge.color} size={58} />
+              <GymBadgeEmblem type={activeBadge.emblemType} color={activeBadge.color} size={60} />
             </div>
 
-            <div className="space-y-1.5 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="space-y-2 flex-1">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <span
-                  className="px-2 py-0.5 text-white font-pixel text-[10px] rounded-[2px]"
+                  className="px-2.5 py-0.5 text-white font-pixel text-xs rounded-[2px]"
                   style={{ backgroundColor: activeBadge.color }}
                 >
                   {activeBadge.period}
                 </span>
-                <span className="font-mono text-xs font-bold text-[var(--gold)]">
+                <span className="font-mono text-sm font-bold text-[var(--gold)]">
                   {activeBadge.highlight}
                 </span>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-[var(--text-main)]">
+              <h3 className="text-xl sm:text-2xl font-bold text-[var(--text-main)]">
                 {activeBadge.role}
               </h3>
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+              <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed">
                 {activeBadge.details}
               </p>
             </div>
