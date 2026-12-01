@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-shell: #101215;
+  --bg-surface: #171a1f;
+  --bg-card: #1d2128;
+  --bg-inset: #121519;
+  --bg-dialogue: #f2efe9;
+  --text-dialogue: #14171c;
+  --text-main: #f3f0e8;
+  --text-muted: #9aa3b2;
+  --border-ink: #343b46;
+  --border-strong: #090b0d;
+  --shadow-solid: #060709;
+  --grid-stroke: #1c2026;
+  --crimson: #dc2626;
+  --crimson-hover: #b91c1c;
+  --gold: #eab308;
+  --teal: #0d9488;
+  --cobalt: #2563eb;
+  --emerald: #16a34a;
+}
+
+[data-theme="paper"] {
+  --bg-shell: #ebe6dc;
+  --bg-surface: #f5f2eb;
+  --bg-card: #ffffff;
+  --bg-inset: #e2ddd2;
+  --bg-dialogue: #171a1f;
+  --text-dialogue: #f2efe9;
+  --text-main: #14171c;
+  --text-muted: #525965;
+  --border-ink: #14171c;
+  --border-strong: #14171c;
+  --shadow-solid: #14171c;
+  --grid-stroke: #ded8cc;
+  --crimson: #c81e1e;
+  --crimson-hover: #991b1b;
+  --gold: #ca8a04;
+  --teal: #0f766e;
+  --cobalt: #1d4ed8;
+  --emerald: #15803d;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-shell);
+  color: var(--text-main);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-shell);
+  color: var(--text-main);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-pixel {
+  font-family: "Silkscreen", "JetBrains Mono", monospace;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Tactile flat hardware frame with zero gradients or blurred glows */
+.dex-frame {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-ink);
+  box-shadow: 4px 4px 0px var(--shadow-solid);
+  border-radius: 3px;
+}
+
+.dex-card {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-ink);
+  box-shadow: 3px 3px 0px var(--shadow-solid);
+  border-radius: 3px;
+}
+
+.dex-btn {
+  border: 2px solid var(--border-strong);
+  box-shadow: 3px 3px 0px var(--shadow-solid);
+  border-radius: 2px;
+  transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.12s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.15s ease;
+}
+
+.dex-btn:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px var(--shadow-solid);
+}
+
+.dex-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px var(--shadow-solid);
+}
+
+.chamfer-box {
+  clip-path: polygon(
+    0 8px,
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+}
+
+.pixel-render {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Custom slim tactical scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-shell);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-ink);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crimson);
+}
