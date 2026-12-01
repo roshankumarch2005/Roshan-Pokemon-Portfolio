@@ -10,13 +10,13 @@ import PokemonSpriteImg from './PokemonSpriteImg';
 import { playBlip, playConfirm } from '../utils/soundFx';
 
 const PORTRAIT_MODES = [
+  { id: 'real', label: 'PHOTO', src: roshanReal },
   { id: 'art', label: 'ANIME', src: trainerArt },
   { id: 'pixel', label: 'PIXEL', src: trainerPixel },
-  { id: 'real', label: 'PHOTO', src: roshanReal },
 ];
 
 export default function TrainerHero({ activePartner, onSelectPartner, sfxEnabled }) {
-  const [portraitMode, setPortraitMode] = useState('art');
+  const [portraitMode, setPortraitMode] = useState('real');
   const [hopKey, setHopKey] = useState(0);
   const cardRef = useRef(null);
 
