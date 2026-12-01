@@ -15,7 +15,6 @@ export const TRAINER_PROFILE = {
   name: 'Roshan Kumar Chellagonda',
   handle: 'roshankumarch2005',
   rank: 'IIT TIRUPATI · EE',
-  cgpa: '6.67',
   location: 'Tirupati, India',
   email: 'ee23b009@iittp.ac.in',
   phone: '+91 8328385849',
@@ -26,19 +25,16 @@ export const TRAINER_PROFILE = {
       period: '2023–2027',
       degree: 'B.Tech. Electrical Engineering',
       institution: 'IIT Tirupati',
-      metric: '6.67 CGPA',
     },
     {
       period: '2023',
       degree: 'Senior Secondary (Class XII)',
       institution: 'Telangana TSBIE',
-      metric: '98.2%',
     },
     {
       period: '2021',
       degree: 'Secondary (Class X)',
       institution: 'Telangana BSE',
-      metric: '10 GPA',
     },
   ],
 };

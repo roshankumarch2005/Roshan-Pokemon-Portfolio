@@ -55,11 +55,11 @@ export default function MovePoolStats({ sfxEnabled }) {
                   <div className="min-w-0">
                     <p className="font-bold text-sm text-[var(--text-main)] truncate">{edu.degree}</p>
                     <p className="font-mono text-xs text-[var(--text-muted)]">
-                      {edu.institution} · {edu.period}
+                      {edu.institution}
                     </p>
                   </div>
                   <span className="px-2 py-1 bg-[var(--bg-card)] border border-[var(--border-ink)] font-pixel text-xs text-[var(--gold)] rounded-[2px] shrink-0">
-                    {edu.metric}
+                    {edu.period}
                   </span>
                 </div>
               ))}
