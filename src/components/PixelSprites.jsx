@@ -1,6 +1,6 @@
-// 100% original custom geometric pixel-art and vector sprites (zero copyrighted assets)
+// Tactile vector Poké Ball, Great/Ultra accents & Gym Badges
 
-export function CaptureCapsuleIcon({ size = 22, accent = '#DC2626', className = '' }) {
+export function PokeBallIcon({ size = 26, accent = '#DC2626', className = '' }) {
   return (
     <svg
       width={size}
@@ -10,121 +10,22 @@ export function CaptureCapsuleIcon({ size = 22, accent = '#DC2626', className = 
       className={className}
       aria-hidden="true"
     >
-      {/* Octagonal hardware capture core — distinct from Nintendo circular sphere */}
+      {/* Crisp hardware-cut octagonal Poké Ball */}
       <polygon
-        points="7,2 17,2 22,7 22,12 2,12 2,7"
+        points="6,2 18,2 22,6 22,12 2,12 2,6"
         fill={accent}
         stroke="#090B0D"
         strokeWidth="2"
       />
       <polygon
-        points="2,12 22,12 22,17 17,22 7,22 2,17"
+        points="2,12 22,12 22,18 18,22 6,22 2,18"
         fill="#F2EFE9"
         stroke="#090B0D"
         strokeWidth="2"
       />
       <rect x="2" y="10.5" width="20" height="3" fill="#090B0D" />
-      <rect x="9" y="9" width="6" height="6" fill="#EAB308" stroke="#090B0D" strokeWidth="2" />
-      <rect x="11" y="11" width="2" height="2" fill="#090B0D" />
-    </svg>
-  );
-}
-
-export function StarterSprite({ id, size = 76 }) {
-  if (id === 'verdant') {
-    return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 16 16"
-        className="pixel-render"
-        shapeRendering="crispEdges"
-        aria-label="Verdant Bio-Vision Companion Sprite"
-      >
-        {/* Top MRI leaf antenna */}
-        <rect x="7" y="1" width="2" height="2" fill="#22C55E" />
-        <rect x="5" y="2" width="2" height="2" fill="#16A34A" />
-        <rect x="9" y="2" width="2" height="2" fill="#16A34A" />
-        {/* Head & armored shell */}
-        <rect x="4" y="4" width="8" height="7" fill="#14532D" />
-        <rect x="5" y="4" width="6" height="5" fill="#16A34A" />
-        <rect x="3" y="6" width="10" height="5" fill="#16A34A" />
-        {/* Scanner visor eyes */}
-        <rect x="4" y="6" width="8" height="3" fill="#090B0D" />
-        <rect x="5" y="7" width="2" height="1" fill="#2DD4BF" />
-        <rect x="9" y="7" width="2" height="1" fill="#2DD4BF" />
-        {/* Undershell & legs */}
-        <rect x="5" y="10" width="6" height="3" fill="#86EFAC" />
-        <rect x="4" y="12" width="2" height="2" fill="#14532D" />
-        <rect x="10" y="12" width="2" height="2" fill="#14532D" />
-        <rect x="1" y="7" width="2" height="2" fill="#0D9488" />
-        <rect x="13" y="7" width="2" height="2" fill="#0D9488" />
-      </svg>
-    );
-  }
-
-  if (id === 'ignibit') {
-    return (
-      <svg
-        width={size}
-        height={size}
-        viewBox="0 0 16 16"
-        className="pixel-render"
-        shapeRendering="crispEdges"
-        aria-label="Ignibit Pyro Full-Stack Companion Sprite"
-      >
-        {/* Flame crest */}
-        <rect x="7" y="1" width="2" height="2" fill="#FACC15" />
-        <rect x="6" y="2" width="4" height="2" fill="#EF4444" />
-        {/* Crimson chassis */}
-        <rect x="4" y="4" width="8" height="7" fill="#991B1B" />
-        <rect x="5" y="4" width="6" height="6" fill="#DC2626" />
-        {/* Eyes */}
-        <rect x="5" y="6" width="2" height="2" fill="#090B0D" />
-        <rect x="9" y="6" width="2" height="2" fill="#090B0D" />
-        <rect x="5" y="6" width="1" height="1" fill="#FEF08A" />
-        <rect x="9" y="6" width="1" height="1" fill="#FEF08A" />
-        {/* Gold chest core & tail spark */}
-        <rect x="6" y="9" width="4" height="3" fill="#FACC15" />
-        <rect x="7" y="10" width="2" height="1" fill="#DC2626" />
-        <rect x="4" y="12" width="2" height="2" fill="#7F1D1D" />
-        <rect x="10" y="12" width="2" height="2" fill="#7F1D1D" />
-        <rect x="12" y="8" width="2" height="2" fill="#EA580C" />
-        <rect x="13" y="6" width="2" height="2" fill="#FACC15" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 16 16"
-      className="pixel-render"
-      shapeRendering="crispEdges"
-      aria-label="Voltix Signal Companion Sprite"
-    >
-      {/* Twin signal antennas */}
-      <rect x="4" y="1" width="1" height="3" fill="#CA8A04" />
-      <rect x="11" y="1" width="1" height="3" fill="#CA8A04" />
-      <rect x="4" y="1" width="2" height="1" fill="#FEF08A" />
-      <rect x="10" y="1" width="2" height="1" fill="#FEF08A" />
-      {/* Gold mech body */}
-      <rect x="4" y="4" width="8" height="7" fill="#A16207" />
-      <rect x="5" y="4" width="6" height="6" fill="#EAB308" />
-      {/* Cheek capacitors & visor */}
-      <rect x="4" y="8" width="2" height="2" fill="#DC2626" />
-      <rect x="10" y="8" width="2" height="2" fill="#DC2626" />
-      <rect x="5" y="6" width="2" height="2" fill="#090B0D" />
-      <rect x="9" y="6" width="2" height="2" fill="#090B0D" />
-      <rect x="5" y="6" width="1" height="1" fill="#FFFFFF" />
-      <rect x="9" y="6" width="1" height="1" fill="#FFFFFF" />
-      {/* Lightning core & boots */}
-      <rect x="7" y="9" width="2" height="3" fill="#2563EB" />
-      <rect x="4" y="12" width="2" height="2" fill="#713F12" />
-      <rect x="10" y="12" width="2" height="2" fill="#713F12" />
-      <rect x="1" y="7" width="3" height="2" fill="#EAB308" />
-      <rect x="12" y="7" width="3" height="2" fill="#EAB308" />
+      <rect x="8.5" y="8.5" width="7" height="7" fill="#F2EFE9" stroke="#090B0D" strokeWidth="2" />
+      <rect x="10.5" y="10.5" width="3" height="3" fill="#090B0D" />
     </svg>
   );
 }

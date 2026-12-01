@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { STARTER_COMPANIONS } from './data/trainerData';
+import { PARTNER_POKEMON } from './data/trainerData';
 import Navbar from './components/Navbar';
 import TrainerHero from './components/TrainerHero';
 import PokedexProjects from './components/PokedexProjects';
@@ -15,7 +15,7 @@ const SECTION_IDS = ['hero', 'dex', 'moves', 'badges', 'arena'];
 export default function App() {
   const [theme, setTheme] = useState('dark');
   const [sfxEnabled, setSfxEnabled] = useState(false);
-  const [activeStarter, setActiveStarter] = useState(STARTER_COMPANIONS[0]);
+  const [activePartner, setActivePartner] = useState(PARTNER_POKEMON[0]);
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
@@ -57,11 +57,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen relative">
-        {/* Flat architectural dot/grid backdrop (pure SVG, zero CSS gradients) */}
-        <svg
-          className="pointer-events-none fixed inset-0 w-full h-full z-0"
-          aria-hidden="true"
-        >
+        <svg className="pointer-events-none fixed inset-0 w-full h-full z-0" aria-hidden="true">
           <defs>
             <pattern id="field-grid" width="32" height="32" patternUnits="userSpaceOnUse">
               <path
@@ -82,19 +78,19 @@ export default function App() {
             onToggleTheme={toggleTheme}
             sfxEnabled={sfxEnabled}
             onToggleSfx={toggleSfx}
-            activeStarter={activeStarter}
+            activePartner={activePartner}
           />
 
           <main>
             <TrainerHero
-              activeStarter={activeStarter}
-              onSelectStarter={setActiveStarter}
+              activePartner={activePartner}
+              onSelectPartner={setActivePartner}
               sfxEnabled={sfxEnabled}
             />
             <PokedexProjects sfxEnabled={sfxEnabled} />
             <MovePoolStats sfxEnabled={sfxEnabled} />
             <GymJourney sfxEnabled={sfxEnabled} />
-            <DebugArenaAndContact sfxEnabled={sfxEnabled} />
+            <DebugArenaAndContact activePartner={activePartner} sfxEnabled={sfxEnabled} />
           </main>
 
           <Footer />

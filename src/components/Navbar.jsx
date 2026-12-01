@@ -1,14 +1,15 @@
 import { motion as Motion } from 'framer-motion';
 import { Volume2, VolumeX, Sun, Moon } from 'lucide-react';
-import { CaptureCapsuleIcon } from './PixelSprites';
+import { PokeBallIcon } from './PixelSprites';
+import PokemonSpriteImg from './PokemonSpriteImg';
 import { playBlip } from '../utils/soundFx';
 
 const NAV_ITEMS = [
   { id: 'hero', label: 'TRAINER' },
-  { id: 'dex', label: 'FIELD-DEX' },
-  { id: 'moves', label: 'MOVE-POOL' },
+  { id: 'dex', label: 'POKÉDEX' },
+  { id: 'moves', label: 'SKILLS' },
   { id: 'badges', label: 'BADGES' },
-  { id: 'arena', label: 'ARENA' },
+  { id: 'arena', label: 'BATTLE' },
 ];
 
 export default function Navbar({
@@ -17,42 +18,39 @@ export default function Navbar({
   onToggleTheme,
   sfxEnabled,
   onToggleSfx,
-  activeStarter,
+  activePartner,
 }) {
   const scrollTo = (id) => {
     playBlip(sfxEnabled);
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
     <header className="sticky top-0 z-50 border-b-2 border-[var(--border-ink)] bg-[var(--bg-surface)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-3">
-        {/* Hardware console badge */}
+        {/* Brand + Live Mini Partner Sprite */}
         <button
           type="button"
           onClick={() => scrollTo('hero')}
-          className="flex items-center gap-2.5 text-left group cursor-pointer"
+          className="flex items-center gap-2.5 text-left cursor-pointer"
         >
-          <CaptureCapsuleIcon size={30} accent={activeStarter?.color || 'var(--crimson)'} />
+          <PokeBallIcon size={28} accent={activePartner?.color || 'var(--crimson)'} />
           <div>
             <div className="flex items-center gap-2">
               <span className="font-pixel text-sm sm:text-base tracking-tight text-[var(--text-main)]">
-                ROSHAN-OS
+                ROSHAN
               </span>
               <span className="hidden sm:inline-block px-1.5 py-0.5 text-xs font-mono font-bold bg-[var(--crimson)] text-white rounded-[2px]">
-                v2.7
+                POKÉDEX
               </span>
             </div>
             <p className="text-xs font-mono text-[var(--text-muted)] tracking-wider hidden sm:block">
-              ID: EE23B009 // IIT TIRUPATI
+              EE23B009 // IIT TIRUPATI
             </p>
           </div>
         </button>
 
-        {/* Smooth sliding navigation tabs */}
+        {/* Smooth sliding navigation */}
         <nav className="hidden md:flex items-center gap-1 p-1 bg-[var(--bg-inset)] border-2 border-[var(--border-ink)] rounded-[3px]">
           {NAV_ITEMS.map((item) => {
             const active = activeSection === item.id;
@@ -61,7 +59,7 @@ export default function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => scrollTo(item.id)}
-                className={`relative px-3.5 py-1.5 font-mono text-xs sm:text-sm font-semibold tracking-wide rounded-[2px] cursor-pointer transition-colors ${
+                className={`relative px-3.5 py-1.5 font-mono text-xs sm:text-sm font-semibold rounded-[2px] cursor-pointer transition-colors ${
                   active ? 'text-white' : 'text-[var(--text-muted)] hover:text-[var(--text-main)]'
                 }`}
               >
@@ -78,15 +76,31 @@ export default function Navbar({
           })}
         </nav>
 
-        {/* Hardware switches: Dark/Paper cartridge + 8-bit Audio */}
+        {/* Companion Indicator + Theme + Sound */}
         <div className="flex items-center gap-2">
+          {activePartner && (
+            <div
+              className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 bg-[var(--bg-inset)] border border-[var(--border-ink)] rounded-[2px]"
+              title={`Active Partner: ${activePartner.name}`}
+            >
+              <PokemonSpriteImg
+                dexId={activePartner.dexId}
+                variant="animFront"
+                alt={activePartner.name}
+                className="w-7 h-7"
+              />
+              <span className="font-pixel text-xs text-[var(--text-main)]">
+                {activePartner.name}
+              </span>
+            </div>
+          )}
+
           <button
             type="button"
             onClick={() => {
               playBlip(sfxEnabled);
               onToggleTheme();
             }}
-            title={theme === 'dark' ? 'Switch to Field Manual Paper Mode' : 'Switch to Night Console Mode'}
             className="dex-btn px-3 py-2 bg-[var(--bg-card)] text-[var(--text-main)] font-mono text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer"
           >
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
@@ -96,7 +110,6 @@ export default function Navbar({
           <button
             type="button"
             onClick={onToggleSfx}
-            title="Toggle retro synth sound effects"
             className={`dex-btn px-3 py-2 font-mono text-xs sm:text-sm font-semibold flex items-center gap-1.5 cursor-pointer ${
               sfxEnabled
                 ? 'bg-[var(--emerald)] text-white'
@@ -104,7 +117,7 @@ export default function Navbar({
             }`}
           >
             {sfxEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
-            <span className="hidden sm:inline">{sfxEnabled ? 'SFX ON' : 'SFX OFF'}</span>
+            <span className="hidden sm:inline">{sfxEnabled ? 'SFX' : 'MUTE'}</span>
           </button>
         </div>
       </div>
