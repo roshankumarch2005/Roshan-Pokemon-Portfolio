@@ -24,8 +24,8 @@ export default function PokedexProjects({ sfxEnabled }) {
   const pokeId = activeView.pokeId ?? rawEntry.pokeId;
   const pokeName = activeView.pokeName ?? rawEntry.pokeName;
   const activeColor = rawEntry.accentColor;
-  const githubHref = activeView.githubUrl ?? rawEntry.githubUrl;
-  const liveHref = activeView.liveUrl ?? rawEntry.liveUrl;
+  const githubHref = isShowingPrototype ? activeView.githubUrl : rawEntry.githubUrl;
+  const liveHref = isShowingPrototype ? activeView.liveUrl : rawEntry.liveUrl;
 
   const selectEntry = (idx) => {
     playBlip(sfxEnabled);

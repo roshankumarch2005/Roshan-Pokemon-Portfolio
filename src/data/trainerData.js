@@ -103,8 +103,8 @@ export const POKEDEX_PROJECTS = [
     category: 'IIT TIRUPATI BTP',
     typeTags: ['PSYCHIC', '3D MRI AI'],
     accentColor: '#9333EA',
-    githubUrl: null,
-    liveUrl: null,
+    githubUrl: 'https://github.com/roshankumarch2005/Brain-Metastasis-Segmentation-STARNet',
+    liveUrl: 'https://starnet-btp.vercel.app/',
     hasEvolution: true,
     preEvolution: {
       pokeId: 151,
