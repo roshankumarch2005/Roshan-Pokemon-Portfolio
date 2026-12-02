@@ -16,13 +16,13 @@ Designed with flat matte hardware colors (zero gradients), sharp machined border
 
 - **3D Tilt Trainer Card (`src/components/TrainerHero.jsx`)**
   - Choose an active Partner Pokémon (**Pikachu `#025`**, **Charizard `#006`**, **Lucario `#448`**, **Gengar `#094`**) with live animated sprites and high-resolution artwork.
-  - **3-Mode Portrait Switcher**: flip cleanly between **Anime**, **Pixel GBA**, and **Live Photo** portraits (`src/assets/`).
+  - **3-Mode Portrait Switcher**: flip cleanly between **Photo**, **Anime**, and **Pixel GBA** portraits (`src/assets/`).
 - **Visual Project Pokédex (`src/components/PokedexProjects.jsx`)**
   - Each project cartridge features its own Pokémon guardian sprite & official artwork:
     1. **`#150` Mewtwo · STAR-Net (3D MRI BTP)** with interactive **Evolution toggle** down to **`#151` Mew · Brain Tumor CNN** prototype (`85.68%` Binary Mean Dice, `1.22 mm` ensemble HD95, `7.80 mm` Whole-Tumor HD95, `-95%` compression to `1.49M` params).
-    2. **`#143` Snorlax · `AI_FoodProjectApp`** (Webstack Academy Internship — MERN + Redux Toolkit + Stripe + Groq Llama-3.1 AI).
-    3. **`#006` Charizard · `QuickAI Studio`** (PERN + Neon PostgreSQL + Clerk + Gemini + Clipdrop).
-    4. **`#113` Chansey · `Epione Health`** (MERN 3-role care portal + atomic slot locking + Razorpay).
+    2. **`#143` Snorlax · `AI_FoodProjectApp`** (Webstack Academy Internship — MERN + Redux Toolkit + Stripe + Groq Llama-3.1 AI · [Live Demo](https://ai-food-project-app-smoky.vercel.app/)).
+    3. **`#006` Charizard · `QuickAI Studio`** (PERN + Neon PostgreSQL + Clerk + Gemini + Clipdrop · [Live Demo](https://quick-ai-ai-saas-platform-sigma.vercel.app/)).
+    4. **`#113` Chansey · `Epione Health`** (MERN 3-role care portal + atomic slot locking + Razorpay · [Live Demo](https://epione-frontend.vercel.app/)).
     5. **`#065` Alakazam · `Retail Analytics`** (Python, Pandas, PostgreSQL & Power BI).
     6. **`#081` Magnemite · `Plate-Scan ANPR`** (OpenCV bilateral/Canny 4-point contour + EasyOCR).
 - **Tech Profile & Signature Skills (`src/components/MovePoolStats.jsx`)**

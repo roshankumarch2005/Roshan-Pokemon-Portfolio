@@ -229,7 +229,7 @@ export const POKEDEX_PROJECTS = [
     typeTags: ['MERN', 'RAZORPAY'],
     accentColor: '#0D9488',
     githubUrl: 'https://github.com/roshankumarch2005/Epione-Doctor_Appointment-Booking',
-    liveUrl: null,
+    liveUrl: 'https://epione-frontend.vercel.app',
     hasEvolution: false,
     stageLabel: '3-ROLE PORTAL',
     name: 'EPIONE HEALTH',
